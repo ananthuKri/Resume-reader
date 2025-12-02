@@ -1,200 +1,182 @@
-🚀 Resume Parser API
+# 🚀 Resume Parser API
 
-A production-ready FastAPI service that extracts clean, structured information from PDF resumes using LlamaParse.
+A production-ready Resume Parsing API built with FastAPI, Python 3.11, and LlamaParse.
+It extracts structured information from PDF resumes via file upload or public URL (Google Drive supported).
 
-Supports:
+## ✨ Features
+🔍 Smart Resume Extraction
 
-Public URL parsing (Google Drive, Dropbox, OneDrive)
+### Extracts:
 
-File upload
+Name
 
-Inline JSON output
-
-Downloadable JSON
-
-Smart extraction of all resume fields
-
-✨ Features
-🔍 Intelligent Resume Parsing
-
-Extracts:
-
-Name, Email, Phone
+Contact Info
 
 Summary / Objective
 
 Education
 
-Work Experience
+Experience
 
 Projects
 
 Technical Skills
 
+Soft Skills
+
 Certifications
 
-Languages & Hobbies
+Publications
 
-Publications & More
+Languages
 
-🌐 Cloud Link Support
+Hobbies
 
-Works seamlessly with:
+More…
 
-Google Drive share links
+### 🌐 URL Support
+
+Google Drive (auto direct-download conversion)
 
 Dropbox
 
 OneDrive
 
-⚡ Developer Friendly
+Any public PDF URL
 
-FastAPI auto-docs
+### 🧾 Flexible Output
+
+Inline JSON (default)
+
+Downloadable JSON (?attachment=true)
+
+### 🧰 Developer Friendly
 
 Swagger UI
 
-Thunder Client & Postman compatible
+Works with Thunder Client / Postman
 
-Fully structured JSON
+Stable error handling
 
-Optional downloadable file
-
-📁 Project Structure
+### 📂 Project Structure
 📦 resume-parser-api
- ┣ 📜 resume_parser.py
- ┣ 📜 starter_final.py
+ ┣ 📜 starter_final.py        # API server (FastAPI)
+ ┣ 📜 resume_parser.py        # Parsing logic
  ┣ 📜 requirements.txt
  ┣ 📜 README.md
  ┗ 📜 .env
 
-🔧 Installation
-1️⃣ Clone the Repository
+### 🛠 Installation
+1️⃣ Clone Repository
 git clone https://github.com/your-username/resume-parser-api.git
 cd resume-parser-api
 
 2️⃣ Create Virtual Environment
 python -m venv venv
 venv\Scripts\activate      # Windows
-source venv/bin/activate  # Mac/Linux
+source venv/bin/activate   # macOS/Linux
 
-3️⃣ Install Dependencies
+3️⃣ Install Requirements
 pip install -r requirements.txt
 
-4️⃣ Add LlamaParse API Key
-
-Create a .env file:
-
+4️⃣ Add .env File
 LLAMA_CLOUD_API_KEY=your_llama_parse_key
 
-
-Get your key from: https://cloud.llamaindex.ai/
-
-🚀 Run the API Server
+### 🚀 Running the Server
 python starter_final.py 8001
 
 
-API base URL:
+### Server:
 
 http://localhost:8001
 
 
-Swagger Docs:
+### Swagger UI:
 
 http://localhost:8001/docs
 
-🧪 API Usage Guide
-🟦 1. Parse Resume from URL (Swagger UI)
+### 🧪 API Usage
+## 🔵 1. Parse Resume From URL (Swagger UI)
 
-Go to: http://localhost:8001/docs
+Open: http://localhost:8001/docs
 
-Select POST /parse-resume
+Select POST → /parse-resume
 
 Click Try it out
 
-Enter:
+Enter this JSON:
 
 {
   "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
 }
 
 
-Execute → Receive full structured JSON response ✔
+Execute → Receive formatted JSON
 
-🟧 2. Parse Resume from URL (Thunder Client)
-Request
-POST http://localhost:8001/parse-resume
+## 🟣 2. Parse Resume From URL (Thunder Client)
+POST
+http://localhost:8001/parse-resume
 
 Headers
 Content-Type: application/json
 
-Body (JSON)
+Body → JSON
 {
   "url": "https://drive.google.com/file/d/FILE_ID/view?usp=sharing"
 }
 
 
-Works with Google Drive public links → API automatically converts to direct download.
+✨ Auto-handles Google Drive confirm token
 
-🟩 3. Parse Uploaded Resume (File Upload)
-Request
-POST http://localhost:8001/parse-resume-file
+## 🟢 3. Upload a Resume File
+POST
+http://localhost:8001/parse-resume-file
 
-
-Thunder → Body → Form-Data:
-
+Body → form-data
 Key	Type	Value
-file	File	Upload your PDF
+file	File	Upload your .pdf resume
+Optional queries
 
-Optional:
+?attachment=true → Download JSON
 
-?attachment=true → Download JSON file
+?save_to_file=true → Save output on server
 
-?save_to_file=true → Save JSON on server
+### 📥 JSON Download Option
 
-📥 Download JSON Output
-
-Force JSON file download from URL parsing:
+Force download:
 
 http://localhost:8001/parse-resume?attachment=true
 
-📌 Endpoints Summary
+#### 📌 API Endpoints Summary
 ✔ POST /parse-resume
-Input	Output
-JSON { "url": "..." }	Parsed structured JSON
-URL query ?url=...	Alternative
-?attachment=true	Download JSON file
+Input	Type	Description
+url	JSON Body	Public PDF URL
+attachment	Query	Forces file download
 ✔ POST /parse-resume-file
-Input	Output
-Uploaded PDF (multipart)	Parsed JSON
-?save_to_file=true	Save on server
-?attachment=true	Download JSON
+Input	Type	Description
+file	form-data	PDF upload
+save_to_file	Query	Save output
+attachment	Query	Download output
 ✔ GET /
 
-Basic API health status.
+Health check endpoint
 
-🧠 Example Output
+#### 🧠 Example JSON Output
 {
   "success": true,
   "data": {
     "name": "John Doe",
-    "email": "john@example.com",
-    "phone": "9876543210",
+    "email": "john@gmail.com",
     "education": [...],
     "experience": [...],
     "skills": {...}
   }
 }
 
-🛠 Tech Stack
-
-FastAPI
-
-Python 3.11+
-
-LlamaParse
-
-Uvicorn
-
-Requests
-
-Pydantic
+## 🧰 Tech Stack
+Component	Technology
+API	FastAPI
+Parser	LlamaParse
+Language	Python 3.11+
+Output	JSON
+Server	Uvicorn
