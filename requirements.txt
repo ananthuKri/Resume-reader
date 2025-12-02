@@ -1,0 +1,6 @@
+llama-parse
+llama-index
+fastapi 
+uvicorn 
+requests
+python-multipart
